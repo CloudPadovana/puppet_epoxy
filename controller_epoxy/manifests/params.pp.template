@@ -440,7 +440,6 @@ class controller_epoxy::params ($cloud_role){
 
     $oidc_passphrase = ""
     $oidc_md_dir     = "/var/cache/httpd/mod_auth_openidc/metadata"
-    $oidc_intro_ep   = "https://iam.cloud.infn.it/introspect"
 
     $oidc_providers = {}
 
@@ -453,13 +452,13 @@ class controller_epoxy::params ($cloud_role){
     $enable_infncloud = true 
     $oidc_passphrase  = "xxxxxxxxxxx"
     $oidc_md_dir      = "/var/cache/httpd/mod_auth_openidc/metadata"
-    $oidc_intro_ep    = ""
 
     $oidc_providers = {
       "dodas" => {
         "metadata"    => "https://dodas-iam.cloud.cnaf.infn.it/.well-known/openid-configuration",
         "iss"         => "https://dodas-iam.cloud.cnaf.infn.it/oidc/",
         "descr"       => "DODAS IAM",
+        "logo"        => "logoINDIGO.png",
         "protocol"    => "oidc",
         "map_tag"     => "dodas_sso",
         "map_local"   => "[{\"user\" : {\"name\" : \"{0}\", \"type\" : \"ephemeral\", \"email\" : \"{1}\" }, \"group\" : { \"id\" : \"*****\" }}]",

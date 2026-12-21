@@ -11,7 +11,7 @@ HORIZON_CONFIG['identity_providers']['<%=prov_data["map_tag"]-%>'] = {
 <% else -%>
     'local_user' : False,
 <% end -%>
-    'logo' :        '/dashboard/static/dashboard/img/logoINDIGO.png',
+    'logo' :        '/dashboard/static/dashboard/img/<%=prov_data["logo"]-%>',
     'uid_tag' :     'OIDC-preferred_username',
     'org_tag' :     'OIDC-organisation_name'
 }
