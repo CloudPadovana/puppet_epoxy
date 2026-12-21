@@ -173,6 +173,13 @@ compute_epoxy::nova::do_config { 'nova_state_path': conf_file => '/etc/nova/nova
   compute_epoxy::nova::do_config { 'nova_cinder_username': conf_file => '/etc/nova/nova.conf', section => 'cinder', param => 'username', value => $compute_epoxy::params::cinder_username, }
   compute_epoxy::nova::do_config { 'nova_cinder_password': conf_file => '/etc/nova/nova.conf', section => 'cinder', param => 'password', value => $compute_epoxy::params::cinder_password, }
 
+
+# Configurazione per rsyslog centralizzato
+   compute_epoxy::nova::do_config { 'nova_use_syslog': conf_file => '/etc/nova/nova.conf', section => 'DEFAULT', param => 'use_syslog', value => $compute_epoxy::params::nova_use_syslog, }
+   compute_epoxy::nova::do_config { 'nova_syslog_log_facility': conf_file => '/etc/nova/nova.conf', section => 'DEFAULT', param => 'syslog_log_facility', value => $compute_epoxy::params::nova_syslog_log_facility, }
+
+
+
 # Necessario per update da versione n a versione n+m (non m>1)
   compute_epoxy::nova::do_config { 'nova_disable_compute_service_check_for_ffu': conf_file => '/etc/nova/nova.conf', section => 'workarounds', param => 'disable_compute_service_check_for_ffu', value => $compute_epoxy::params::nova_disable_compute_service_check_for_ffu, }
 

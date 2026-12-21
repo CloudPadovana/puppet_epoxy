@@ -122,6 +122,11 @@ class compute_epoxy::neutron inherits compute_epoxy::params {
  compute_epoxy::neutron::do_config { 'ovs_of_inactivity_probe': conf_file => '/etc/neutron/plugins/ml2/openvswitch_agent.ini', section => 'ovs', param => 'of_inactivity_probe', value => $compute_epoxy::params::of_inactivity_probe}
  compute_epoxy::neutron::do_config { 'ovs_firewall_driver': conf_file => '/etc/neutron/plugins/ml2/openvswitch_agent.ini', section => 'securitygroup', param => 'firewall_driver', value => $compute_epoxy::params::neutron_firewall_driver}
 
+
+# Configurazione per rsyslog centralizzato
+   compute_epoxy::neutron::do_config { 'neutron_use_syslog': conf_file => '/etc/neutron/neutron.conf', section => 'DEFAULT', param => 'use_syslog', value => $compute_epoxy::params::neutron_use_syslog, }
+   compute_epoxy::neutron::do_config { 'neutron_syslog_log_facility': conf_file => '/etc/neutron/neutron.conf', section => 'DEFAULT', param => 'syslog_log_facility', value => $compute_epoxy::params::neutron_syslog_log_facility, }
+
 ####################
 #####mancano 2 valori in ovs ovsdb_interface e of_interface                
  ### FF DEPRECATED IN QUEENS: The ovsdb_interface configuration option is now deprecated. In future releases, the value of the option will be ignored. The native driver will then be used.                
