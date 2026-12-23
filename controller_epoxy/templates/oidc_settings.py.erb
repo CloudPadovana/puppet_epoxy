@@ -18,12 +18,6 @@ HORIZON_CONFIG['identity_providers']['<%=prov_data["map_tag"]-%>'] = {
 
 WEBSSO_IDP_MAPPING["<%=prov_data["map_tag"]-%>"] = ("<%=prov_id-%>", "openid")
 WEBSSO_IDP_ENTITIES["<%=prov_id-%>"] = [ "<%=prov_data["iss"]-%>" ]
-WEBSSO_IDP_RULES["<%=prov_data["map_tag"]-%>"] = [
-    {
-        "local": <%=prov_data["map_local"]-%>,
-        "remote": <%=prov_data["map_remote"]-%>
-    }
-]
 
 WEBSSO_CHOICES = WEBSSO_CHOICES + (('<%=prov_data["map_tag"]-%>', '<%=prov_data["descr"]-%>'), )
 
